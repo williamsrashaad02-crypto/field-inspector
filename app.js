@@ -1,14 +1,14 @@
 "use strict";
 function $(id){return document.getElementById(id)}
 var video=$("video"),track=null;
-var TITLES=["Clean & sanitary","Weeds under 6 in","Fences / decks / porches","Sidewalk & driveway","Off-street parking","Address numbers","Exterior walls / chimney","Structure sound","Roof","Windows & doors","Exit door locks","Gutters / siding / paint","Outside outlets (GFI)","Garage opener outlet","Sheds / structures","Crime-free decal","Interior walls & floors","Ceiling height 7 ft","Room size 70 sq ft","Natural light","Ventilation","Room outlets & light","Egress window","Kitchen/bath GFCI","Bathroom venting","Fixtures work","Tub/shower watertight","Water heater install","Expansion tank","Backflow preventer","Drains & vents","Gas valves / lines","Sump pump piping","HVAC certification","Furnace / boiler","A/C condenser location","Fireplace / chimney","Smoke & CO alarms","Bath/kitchen exhaust","Electrical panel","Holes in panel","Exit / emergency lights","Fire system cert","No-parking at FDC","Extinguisher service","Extinguisher present","Laundry self-closer","Attic insulation","Wall insulation","Window U-factor","Air sealing","Duct sealing","Hot water pipe / LED","Elevator certification"];
 function isLocal(r){return /local|ordinance|point-of-sale/i.test(r)}
 function render(){
-  var list=$("list");list.innerHTML="";
+  var list=$("list");list.innerHTML="";var lastSec="";
   ITEMS.forEach(function(it,i){
+    if(it.s!==lastSec){lastSec=it.s;var h=document.createElement("div");h.textContent=it.s;h.style.cssText="font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#ffcf9e;margin:12px 4px 5px;opacity:.92";list.appendChild(h);}
     var box=document.createElement("div");box.className="box";
     var head=document.createElement("button");head.className="bhead";head.type="button";
-    var t=document.createElement("div");t.className="t";t.textContent=TITLES[i]||it.q;head.appendChild(t);
+    var t=document.createElement("div");t.className="t";t.textContent=it.t||it.q||"";head.appendChild(t);
     var refs=document.createElement("div");refs.className="refs";
     it.c.forEach(function(ref,j){var s=document.createElement("span");s.className="ref"+(isLocal(ref)?" local":"");s.textContent=ref;refs.appendChild(s);if(j<it.c.length-1){var d=document.createElement("span");d.className="dot";d.textContent="·";refs.appendChild(d);}});
     head.appendChild(refs);
