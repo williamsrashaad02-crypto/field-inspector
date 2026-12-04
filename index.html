@@ -8,62 +8,41 @@
 <meta name="theme-color" content="#0f1216">
 <title>Inspector Camera</title>
 <style>
-:root{--accent:#f59433;--accent-ink:#ffcf9e;--pass:#4ccb84;--fail:#ff6b6b;--na:#c7cdd6;--panel:rgba(16,19,22,.82);--line:rgba(255,255,255,.16)}
+:root{--accent:#f59433;--accent-ink:#ffcf9e;--line:rgba(255,255,255,.16);--card:rgba(14,17,20,.8)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#000;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;color:#fff}
-#video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transform-origin:center}
-.gutter{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+#video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.gutter{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 #start{position:fixed;inset:0;z-index:40;background:linear-gradient(180deg,#14181d,#0b0d10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
 #start h1{font-size:1.5rem;margin:0}
 #start p{color:#aab2bd;margin:0;max-width:30ch;line-height:1.5;font-size:.95rem}
 .bigbtn{appearance:none;border:0;background:var(--accent);color:#1a1205;font-weight:800;font-size:1.05rem;padding:16px 28px;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
 .mini{font-size:.8rem;color:#8a929c}
-#topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:8px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
-.tbtn{appearance:none;border:1px solid var(--line);background:rgba(16,19,22,.6);backdrop-filter:blur(8px);color:#fff;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.tbtn[aria-pressed=true]{background:var(--accent);color:#1a1205;border-color:var(--accent)}
-.counter-chip{margin-left:auto;background:rgba(16,19,22,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:700}
-#zoomwrap{position:fixed;right:max(12px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;align-items:center;gap:8px;background:rgba(16,19,22,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:12px 8px}
-#zoomwrap.on{display:flex}
-#zoom{writing-mode:vertical-lr;direction:rtl;width:30px;height:150px;accent-color:var(--accent)}
-.zlbl{font-size:.7rem;font-weight:700;color:var(--accent-ink)}
-#panel{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding-bottom:max(12px,env(safe-area-inset-bottom));transition:transform .2s ease}
-#panel.collapsed{transform:translateY(calc(100% - 64px))}
-.grip{display:flex;align-items:center;gap:10px;padding:12px 2px 8px}
-.grip .sec{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:rgba(245,148,51,.16);padding:4px 9px;border-radius:999px}
-.grip .qn{font-weight:700;font-size:.92rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grip .chev{width:26px;height:26px;flex:0 0 auto;transition:transform .2s}
-#panel.collapsed .grip .chev{transform:rotate(180deg)}
-.body{padding-bottom:12px}
-.q{font-size:1.05rem;font-weight:700;line-height:1.3;margin:2px 0 8px}
-.should{background:rgba(255,255,255,.07);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:1.05rem;line-height:1.35}
-.should .l{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);display:block;margin-bottom:4px}
-.codes{margin-top:9px;display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow-y:auto}
+#result{position:fixed;left:0;right:0;top:max(12px,env(safe-area-inset-top));z-index:25;display:none}
+#result.on{display:block}
+.rcard{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:14px 16px}
+.rtopic{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:5px}
+.rshould{font-size:1.25rem;line-height:1.32;font-weight:600}
+.rcodes{margin-top:11px;display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow-y:auto}
 .crow{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.cbtn{width:100%;appearance:none;border:0;background:rgba(255,255,255,.05);color:#fff;font:inherit;text-align:left;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
+.cbtn{width:100%;appearance:none;border:0;background:rgba(255,255,255,.06);color:#fff;font:inherit;text-align:left;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer}
 .cbtn .ref{font-weight:800;color:var(--accent-ink);font-size:.92rem}
-.cbtn .ref.local{color:#aeb6c0;font-weight:700}
+.cbtn .ref.local{color:#aeb6c0}
 .cbtn .cw{margin-left:auto;font-size:.7rem;color:#9aa3af}
-.cwhy{padding:0 12px 11px;font-size:.95rem;line-height:1.45;color:#eef1f5}
+.cwhy{padding:0 12px 11px;font-size:.95rem;line-height:1.45}
 .cwhy b{color:var(--accent-ink);font-weight:800;font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:3px}
-.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
-.res{appearance:none;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:800;padding:13px 6px;border-radius:12px;cursor:pointer}
-.res[aria-pressed=true][data-r=pass]{background:rgba(76,203,132,.22);border-color:var(--pass);color:var(--pass)}
-.res[aria-pressed=true][data-r=fail]{background:rgba(255,107,107,.22);border-color:var(--fail);color:var(--fail)}
-.res[aria-pressed=true][data-r=na]{background:rgba(199,205,214,.18);border-color:var(--na);color:var(--na)}
-.note{width:100%;margin-top:9px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;color:#fff;font:inherit;padding:10px;resize:none}
-.nav{display:flex;gap:9px;margin-top:10px}
-.nav button{flex:1;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;padding:13px;border-radius:12px;cursor:pointer}
-.nav button.primary{background:var(--accent);color:#1a1205;border-color:var(--accent)}
-#camfail{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--fail);color:#2a0000;padding:12px 16px;font-size:.85rem;font-weight:600;display:none}
-#summary{position:fixed;inset:0;z-index:45;background:rgba(10,12,15,.96);backdrop-filter:blur(6px);display:none;flex-direction:column;padding:20px;overflow-y:auto}
-#summary h2{margin:.2rem 0}
-.sumpills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.sp{font-weight:800;font-size:.8rem;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
-.sp.pass{color:var(--pass)} .sp.fail{color:var(--fail)} .sp.na{color:var(--na)}
-#sumtext{width:100%;flex:1;min-height:200px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;color:#fff;font:12px/1.5 ui-monospace,Menlo,monospace;padding:12px;margin-top:10px}
-.sumrow{display:flex;gap:9px;margin-top:12px}
-.sumrow button{flex:1;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;padding:13px;border-radius:12px;cursor:pointer}
-.sumrow button.primary{background:var(--accent);color:#1a1205;border-color:var(--accent)}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:max(18px,env(safe-area-inset-bottom));padding-top:14px;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
+#hint{font-size:.85rem;color:#d7dce2;text-align:center;max-width:32ch;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#state{font-size:.8rem;font-weight:700;color:var(--accent-ink);min-height:1em}
+.mic{appearance:none;border:0;width:74px;height:74px;border-radius:50%;background:var(--accent);color:#1a1205;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.mic.listening{animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,148,51,.6)}70%{box-shadow:0 0 0 18px rgba(245,148,51,0)}100%{box-shadow:0 0 0 0 rgba(245,148,51,0)}}
+@media (prefers-reduced-motion:reduce){.mic.listening{animation:none}}
+#fallback{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%}
+#fin{width:100%;max-width:420px;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:12px;color:#fff;font:inherit;padding:11px 13px}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:460px}
+.chip{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:600;font-size:.82rem;padding:8px 12px;border-radius:999px;cursor:pointer}
+#camfail{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#c62a2a;color:#2a0000;padding:12px 16px;font-size:.85rem;font-weight:600;display:none}
 svg{display:block}
 </style>
 </head>
@@ -72,31 +51,18 @@ svg{display:block}
 <div id="start" class="gutter">
 <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#f59433" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
 <h1>Inspector Camera</h1>
-<p>Your camera goes full screen. As you walk, each item and its code show at the bottom. Tap a code to hear why.</p>
+<p>Hold your camera up, tap the mic, and say what you're looking at. The code pops up on screen.</p>
 <button class="bigbtn" id="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Start camera</button>
-<span class="mini">Your phone will ask to use the camera — tap Allow.</span>
+<span class="mini">It will ask for the camera, then the mic — tap Allow for both.</span>
 </div>
-<div id="topbar" class="gutter" hidden>
-<button class="tbtn" id="btn-collapse" aria-label="Hide panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
-<button class="tbtn" id="btn-zoom" aria-pressed="false" aria-label="Zoom"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg></button>
-<button class="tbtn" id="btn-torch" aria-pressed="false" aria-label="Light" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l-1 7h3l-7 13 1-9H7z"/></svg></button>
-<button class="tbtn" id="btn-speak" aria-pressed="false" aria-label="Read aloud"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></button>
-<span class="counter-chip" id="chip">1 / 1</span>
+<div id="result"><div class="rcard gutter"><div class="rtopic" id="r-topic"></div><div class="rshould" id="r-should"></div><div class="rcodes" id="r-codes"></div></div></div>
+<div id="dock" class="gutter">
+<div id="state"></div>
+<button id="mic" class="mic" aria-label="Tap to talk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button>
+<div id="hint">Tap the mic, then say what you're looking at — like “outlet,” “roof,” “water heater.”</div>
+<div id="fallback" hidden><input id="fin" type="text" placeholder="or type it: roof, outlet, water heater" autocomplete="off"><div id="chips"></div></div>
 </div>
-<div id="zoomwrap"><span class="zlbl" id="zval">1x</span><input type="range" id="zoom" min="1" max="4" step="0.1" value="1" aria-label="Zoom"></div>
-<div id="panel" class="gutter" hidden>
-<div class="grip" id="grip"><span class="sec" id="p-sec">—</span><span class="qn" id="p-qn">—</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div>
-<div class="body" id="pbody">
-<div class="q" id="p-q">—</div>
-<div class="should"><span class="l">What it should be</span><span id="p-should">—</span></div>
-<div class="codes" id="p-codes"></div>
-<div class="results"><button class="res" data-r="pass">Pass</button><button class="res" data-r="fail">Fail</button><button class="res" data-r="na">N/A</button></div>
-<textarea class="note" id="p-note" rows="2" placeholder="Notes (where / what)"></textarea>
-<div class="nav"><button id="p-prev">Back</button><button id="p-sum">Summary</button><button id="p-next" class="primary">Next</button></div>
-</div>
-</div>
-<div id="camfail">Camera is off or blocked. You can still tap through the items and codes below. To turn the camera on, open this page in Safari or Chrome and allow the camera.</div>
-<div id="summary" class="gutter"><h2>Inspection summary</h2><div class="sumpills" id="sumpills"></div><textarea id="sumtext" readonly></textarea><div class="sumrow"><button id="sum-copy">Copy report</button><button id="sum-close" class="primary">Back to camera</button></div></div>
+<div id="camfail">Camera is off or blocked. Open this page in Safari or Chrome and allow the camera.</div>
 <script src="items.js"></script>
 <script src="app.js"></script>
 </body>
